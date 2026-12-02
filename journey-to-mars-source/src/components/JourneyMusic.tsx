@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import mp3 from '@/assets/music/floating-cities.mp3?inline';
+import ogg from '@/assets/music/floating-cities.ogg?inline';
 import { Button } from '@/components/ui/button';
 
 export function JourneyMusic() {
@@ -23,9 +25,12 @@ export function JourneyMusic() {
   }
 
   return <div className="journey-music">
-    <audio ref={audio} src={import.meta.env.BASE_URL + 'music/floating-cities.mp3'}
+    <audio ref={audio}
       preload="none" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-      onError={() => { setPlaying(false); setFailed(true); }} />
+      onError={() => { setPlaying(false); setFailed(true); }}>
+      <source src={mp3} type="audio/mpeg" />
+      <source src={ogg} type="audio/ogg" />
+    </audio>
     <Button variant="ghost" aria-pressed={playing} onClick={toggleMusic}>Music {playing ? 'on' : 'off'}</Button>
     <a href={import.meta.env.BASE_URL + 'music/credits.txt'} target="_blank" rel="noopener">Credits</a>
     {failed && <span role="status">Audio unavailable</span>}
