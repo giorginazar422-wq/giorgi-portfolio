@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { JourneyContent } from '@/components/JourneyContent';
+import { JourneyMusic } from "@/components/JourneyMusic";
 import { mountScrollWorld } from '@/lib/scroll-world/scrub-engine';
 import { JOURNEY_SCROLL, SCENES, SCENE_CROSSFADE, NAV_MS, chapterAt, chapterPosition } from '@/lib/journey';
 import cityPoster from '@/assets/night-city.jpg';
@@ -128,7 +129,7 @@ export function Index() {
     <header className="journey-header">
       <Button className="brand-button" variant="ghost" onClick={() => goTo(0)} aria-label="GIORGI.K — Home">GIORGI<span>.K</span></Button>
       <nav className="desktop-nav" aria-label="Main navigation">{navItems}</nav>
-      <div className="availability"><span className="status-light" />EARTH → MARS</div>
+      <JourneyMusic />
       <Button className="mobile-menu-button" variant="ghost" size="icon" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X /> : <Menu />}</Button>
       {menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{navItems}</nav>}
     </header>

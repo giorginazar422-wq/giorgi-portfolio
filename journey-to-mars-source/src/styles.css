@@ -339,3 +339,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outli
 @media (max-width: 374px) { .journey-content h1 { font-size: 56px; } .chapter-4 h2 { font-size: 36px; } .contact-name span { font-size: 8px; } }
 @media (max-height: 620px) and (max-width: 860px) { .journey-content:not(.chapter-3) { bottom: 14%; } .hero-caption, .hero-line { display: none; } .chapter-4 h2 { font-size: 30px; margin-bottom: 10px; } .chapter-4 .chapter-kicker { margin-bottom: 10px; } .contact-name { margin: 8px 0; } .contact-form { margin-top: 10px; } .chapter-3 h2 { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.journey-music { display: flex; align-items: center; gap: 8px; position: relative; }
+.journey-music button { padding-inline: 8px; }
+.journey-music a { font-size: 12px; text-decoration: underline; }
+.journey-music [role='status'] { position: absolute; top: 100%; right: 0; white-space: nowrap; font-size: 12px; }
+@media (max-width: 860px) {
+  .journey-music { gap: 3px; margin-left: auto; }
+  .journey-music button { font-size: 12px; }
+}

@@ -1,9 +1,9 @@
 export const SCENES = [
-  { id: 'earth', chapter: 0, scroll: 25, linger: 0.15 },
-  { id: 'approach', chapter: 1, scroll: 27, linger: 0 },
+  { id: 'earth', chapter: 0, scroll: 30, linger: 0.15 },
+  { id: 'approach', chapter: 1, scroll: 40, linger: 0 },
   { id: 'launch', chapter: 1, scroll: 9, linger: 0.2 },
   { id: 'space', chapter: 2, scroll: 10, linger: 0.3 },
-  { id: 'mars', chapter: 3, scroll: 9, linger: 0.4 },
+  { id: 'mars', chapter: 3, scroll: 18, linger: 0.15 },
   { id: 'command', chapter: 4, scroll: 8, linger: 0.4 },
 ] as const;
 

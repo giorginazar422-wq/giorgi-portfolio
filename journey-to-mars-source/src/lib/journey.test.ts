@@ -8,16 +8,16 @@ describe('Portfolio rules', () => {
   it('encodes the actual contact details in the composed message', () => { const href = contactHref('A & B', 'test@example.com', 'Hello Mars'); const query = new URLSearchParams(href.split('?')[1]); expect(query.get('body')).toBe('Hello Mars\n\nFrom: A & B\nEmail: test@example.com'); });
   it('keeps About active during both the approach and launch, in either direction', () => {
     expect(SCENES.map(scene => scene.id)).toEqual(['earth', 'approach', 'launch', 'space', 'mars', 'command']);
-    expect([0, 24999, 25000, 51999, 52000, 60999, 61000, 71000, 80000, 51999].map(y => chapterAt(y, 1000)))
+    expect([0, 29999, 30000, 69999, 70000, 78999, 79000, 89000, 107000, 69999].map(y => chapterAt(y, 1000)))
       .toEqual([0, 0, 1, 1, 1, 1, 2, 3, 4, 1]);
-    expect(JOURNEY_SCROLL).toBe(88);
+    expect(JOURNEY_SCROLL).toBe(115);
   });
 
   it('lands navigation inside its corresponding chapter and About before liftoff', () => {
     const height = 844;
     expect([0, 1, 2, 3, 4].map(chapter => chapterAt(chapterPosition(chapter, height), height)))
       .toEqual([0, 1, 2, 3, 4]);
-    expect(chapterPosition(1, height)).toBeLessThan(26 * height);
+    expect(chapterPosition(1, height)).toBeLessThan(32 * height);
     expect(SCENE_CROSSFADE).toBe(0.6);
     expect(NAV_MS).toBe(3400);
   });
